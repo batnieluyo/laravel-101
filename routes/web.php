@@ -1,9 +1,13 @@
 <?php
 
+use App\Http\Controllers\ExampleController;
 use App\Livewire\Settings\Appearance;
 use App\Livewire\Settings\Password;
 use App\Livewire\Settings\Profile;
 use Illuminate\Support\Facades\Route;
+
+Route::get('/example', [ExampleController::class, 'index']);
+Route::get('/example-component', \App\Livewire\Example::class);
 
 Route::get('/', function () {
     return view('welcome');
@@ -12,7 +16,7 @@ Route::get('/', function () {
 Route::get('/books', \App\Livewire\ExampleComponent::class);
 Route::get('/book/{book}', \App\Livewire\BookEdit::class)->name('book.edit');
 
-Route::view('dashboard', 'dashboard')
+Route::get('dashboard', \App\Livewire\Dashboard::class)
     ->middleware(['auth', 'verified'])
     ->name('dashboard');
 
